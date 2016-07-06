@@ -27,24 +27,35 @@
 ##3 - Copied file requiert for bspwm
 
 The files are alrealy in their place, just copy what you need in you're HOME.  
-    Say we are in you're home and you're shell is ZSH !  
+###3 a - With ZSH 
+
+Say we are in you're home and you're shell is ZSH !  
+
     $ cd ~/dotfiles  
     $ cp -a .config $HOME/  
     $ cp -a bin/ $HOME/  
     $ cp .xinitrc $HOME/  
 
     $ cp .zshrc $HOME/
-    If don't need my .zshrc, add or change PATH variable like this:
+
+If don't need my .zshrc, add or change PATH variable like this:
+    
+    $ vim ~/.zshrc
     export PATH=$HOME/bin:$PATH
 
     $ cp -a .zprofile $HOME/
 
-    If you have bash as shell and no zsh,
-    edit .bash_profile, must contain PANEL_FIFO for launch bspwm:   
+###3 a - With Bash
+
+If you have bash as shell and no zsh,  
+edit .bash_profile, must contain PANEL_FIFO for launch bspwm:   
+
     $ vim .bash_profile
     PANEL_FIFO="/tmp/panel-fifo"; export PANEL_FIFO;
 
-    Edit .bashrc too ( make this only if you have bash ):
+Edit .bashrc too ( make this only if you have bash ):
+   
+    $ vim .bashrc
     PATH=$HOME/bin:$PATH; export PATH;
 
 ##4 - Change permission on new file copied
