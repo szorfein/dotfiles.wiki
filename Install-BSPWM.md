@@ -1,97 +1,87 @@
-## 1 - Preliminary 
-    
-Install some dependencies:  
+### #1 - Dependencies   
+---
+You will need install some packages, name depending of your system GNU/Linux.
 
-### 1 a - On Archlinux:  
+##### 1a - Archlinux  
 
 From official repository:  
 
-    $ sudo pacman -S bspwm sxhkd xdotool compton rxvt-unicode xorg-xinit \
-    wmname xorg-xsetroot xorg-xrdb termite dina-font 
+```sh
+$ sudo pacman -S bspwm sxhkd xdotool compton rxvt-unicode xorg-xinit \
+   wmname xorg-xsetroot xorg-xrdb termite dina-font 
+```
 
 Additional packages from AUR manually or with [yaourt](http://archlinux.fr/yaourt-en):  
-    
-    lemonbar or lemonbar-git or lemonbar-xft-git will work
-    siji-git
-    
-### 1 a - On gentoo:
 
-    $ sudo emerge -av bspwm sxhkd xdo compton rxvt-unicode xinit \
-    wmname xsetroot xrdb
+```sh    
+lemonbar or lemonbar-git or lemonbar-xft-git will work
+   siji-git
+```
 
+##### 1a - Gentoo
+
+```sh
+$ sudo emerge -av bspwm sxhkd xdo compton rxvt-unicode xinit \
+   wmname xsetroot xrdb
+```
 Additional packages from my Gentoo Overlay [ninjatools](https://github.com/szorfein/ninjatools/blob/master/README.md)
 
-    # sudo emerge -av lemonbar siji termite dina-font
-    
-## 2 - Clone my repository
-    
-    $ cd $HOME
-    $ git clone https://github.com/szorfein/dotfiles.git
+```sh
+$ sudo emerge -av lemonbar siji termite dina-font
+```
 
-## 3 - Copie files requiert by bspwm
+### #2 - Clone my repository
+---
 
-All files are alrealy in their place, just copy what you need in $HOME.  
+```sh
+$ cd $HOME
+$ git clone https://github.com/szorfein/dotfiles.git
+```
 
-    $ cd ~/dotfiles  
-    $ cp -a .config/ $HOME/ 
-    $ cp -a bin/ $HOME/  
-    $ cp .xinitrc $HOME/  
+### #3 - Configuration required by bspwm
+---
 
-### 3 a - If you use ZSH 
+##### 3a - File required for my desktop.
 
-Say we are in $HOME and you're shell is ZSH.
+All files are alrealy in their place, just copy it in your $HOME.  
 
-    $ cd ~/dotfiles  
-    $ cp .zshrc $HOME/
-    $ cp .zprofile $HOME/
+```sh
+$ mkdir ~/.config    
+$ cd ~/dotfiles  
+$ cp -a .config/bspwm $HOME/.config 
+$ cp -a bin/ $HOME/  
+$ cp .xinitrc $HOME/  
+```
 
-If don't need my .zshrc or .zprofile, add or change PATH variable like this:
-    
-    $ vim ~/.zshrc
-    export PATH=$HOME/bin:$PATH
+##### 3b - Edit your shell
 
-    $ vim ~/.zprofile
-    export PANEL_FIFO="/tmp/panel-fifo"
+You only need create / edit 2 files:
 
-### 3 a - If you use default Bash
++ with ZSH -> ~/.zprofile and ~/.zshrc
++ with bash -> ~/.bash_profile and ~/bashrc
 
-If you have bash as shell and no zsh,  
-edit .bash_profile, he must contain variable PANEL_FIFO for launch bspwm:   
+~/.zprofile OR ~/.bash_profile must contain this:
 
-    $ vim ~/.bash_profile
-    export PANEL_FIFO="/tmp/panel-fifo";
+```sh
+export PANEL_FIFO="/tmp/panel-fifo"
+```
+~.zshrc OR ~/.bashrc, this:
 
-Edit .bashrc too:
-   
-    $ vim ~/.bashrc
-    export PATH=$HOME/bin:$PATH;
+```sh    
+export PATH=$HOME/bin:$PATH
+```
+look my files if you need examples.
+### #4 - Set permission on new file copied in #3a
+---
+```sh
+$ chmod +x ~/.config/bspwm/*
+$ chmod +x ~/bin/*
+```
 
-## 4 - Change permission on new file copied
-
-    $ chmod +x ~/.config/bspwm/*
-    $ chmod +x ~/bin/*
-
-## 5 - Log out on actual session X or restart
-
+### #5 - Log out on actual session X or restart
+---
 Start X with XLaunch instead of xinit or startx.
 
-    $ XLaunch
-
-## 6 - Non Gentoo distrib:
-
-One element in file ~/.config/bspwm/panel can be changed: \
-It's not required because function package() is not enabled by default.
-
-Edit this file, and replace:
-
-    (For Gentoo)
-    package() {
-        local cmd=$(query list "*" | wc -l)
-        echo $(pIcon ${RED2} ${CPACK})$SEP$(pText ${YELLOW2} "${cmd}")
-    }
-
-    (For Archlinux):
-    package() {
-        local cmd=$(pacman -Q | wc -l)
-        echo $(pIcon ${RED2} ${CPACK})$SEP$(pText ${YELLOW2} "${cmd}")
-    }
+```sh
+$ XLaunch
+```
