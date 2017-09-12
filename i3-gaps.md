@@ -78,11 +78,11 @@ Refresh Xresources with `$ xrdb -merge .Xresources`
 
 ### 5 - Finally use my i3 config.
 
-Maybe, you need copy our configs files before.
+Backup your directory before.
 
     $ mv ~/.config/i3 ~/.config/i3_older
 
-Copy my dir and make it executable.
+Copy my i3 dir and make it executable.
 
     $ cp -a ~/dotfiles/.config/i3 ~/.config
     $ chmod +x ~/.config/i3/*
