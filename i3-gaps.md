@@ -1,0 +1,96 @@
+### 1 - Install dependencies   
+---
+
+So, first, if you are lucky enough to use gentoo, you will find all packages from my [ninjatools overlay](https://github.com/szorfein/ninjatools),  
+else for the others, you will need for [i3-gaps](https://github.com/Airblader/i3) desktop:  
++ i3-gaps
++ termite
++ rofi
++ lemonbar
++ iosevka
++ hsetroot
++ compton
++ xdo
+
+And for lemonbar:
+
++ dina font
++ curl
++ siji font
++ mpd
++ mpd
++ iw
+
+Somes bonus packages i use: (optional)
+
++ sxiv
++ mpv
++ xfontsel
++ gimp
++ zathura
++ cmatrix
++ vim
++ ranger
++ weechat
++ xorg-xinit
+
+### 2 - Clone my [repository](https://github.com/szorfein)
+
+    $ cd $HOME
+    $ git clone https://github.com/szorfein/dotfiles.git
+
+### 3 - Configure termite
+
+if you use bash, edit ~/.bashrc and add:
+
+    $ vim ~/.bashrc
+    if [[ $TERM == xterm-termite ]]; then
+        . /etc/profile.d/vte-2.91.sh
+        __vte_prompt_command
+    fi
+
+for zsh, edit ~/.zshrc:
+
+    $ vim ~/.zshrc
+    if [[ $TERM == xterm-termite ]] ; then
+        . /etc/profile.d/vte-2.91.sh
+        __vte_osc7
+    fi
+
+Of course, check that the file /etc/profile.d/vte-2.91.sh exists.  
+Now copy my configuration for termite:
+
+    $ cd ~/dotfiles
+    $ cp -a .config/termite ~/.config/
+
+### 4 - Use my colorscheme.
+
+Copy my colors directory:
+
+    $ cp -a ~/dotfiles/.colors ~/
+    
+Add my colorscheme to .Xresources
+
+    $ vim ~/.Xresources
+    #include "/home/username/.colors/luna"
+
+Refresh Xresources with `$ xrdb -merge .Xresources`
+
+### 5 - Finally use my i3 config.
+
+Maybe, you need copy our configs files before.
+
+    $ mv ~/.config/i3 ~/.config/i3_older
+
+Copy my dir and make it executable.
+
+    $ cp -a ~/dotfiles/.config/i3 ~/.config
+    $ chmod +x ~/.config/i3/*
+
+Add i3 to xinitrc.
+
+    $ vim ~/.xinitrc
+    exec i3
+
+### 6 - Log out and enjoy.
+---
