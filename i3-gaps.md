@@ -2,7 +2,7 @@
 ---
 
 So, first, if you are lucky enough to use gentoo, you will find all packages from my [ninjatools overlay](https://github.com/szorfein/ninjatools),  
-else for the others, you will need for my desktop:  
+else for the others distribution, the name of each packages may differ. You will need theses dependencies for my desktop:  
 
 + i3-gaps
 + termite
@@ -24,11 +24,10 @@ And for lemonbar:
 + mpd
 + iw
 
-Somes bonus packages i use: (optional)
+Somes other tools i use: (optional)
 
 + sxiv
 + mpv
-+ xfontsel
 + gimp
 + zathura
 + cmatrix
@@ -37,12 +36,12 @@ Somes bonus packages i use: (optional)
 + weechat
 + xorg-xinit
 
-### 2 - Clone my [repository](https://github.com/szorfein)
+## 2 - Clone my [repository](https://github.com/szorfein)
 
     $ cd $HOME
     $ git clone https://github.com/szorfein/dotfiles.git
 
-### 3 - Configure termite
+## 3 - Configure termite
 
 if you use bash, edit ~/.bashrc and add:
 
@@ -102,5 +101,5 @@ Add i3 to xinitrc.
     $ vim ~/.xinitrc
       exec i3
 
-### 6 - Log out and enjoy.
+## Log out and enjoy.
 ---
