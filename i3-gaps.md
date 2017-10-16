@@ -2,7 +2,8 @@
 ---
 
 So, first, if you are lucky enough to use gentoo, you will find all packages from my [ninjatools overlay](https://github.com/szorfein/ninjatools),  
-else for the others, you will need for [i3-gaps](https://github.com/Airblader/i3) desktop:  
+else for the others, you will need for my desktop:  
+
 + i3-gaps
 + termite
 + rofi
@@ -11,6 +12,8 @@ else for the others, you will need for [i3-gaps](https://github.com/Airblader/i3
 + hsetroot
 + compton
 + xdo
++ wmname
++ xsetroot
 
 And for lemonbar:
 
@@ -61,9 +64,10 @@ Of course, check that the file /etc/profile.d/vte-2.91.sh exists.
 Now copy my configuration for termite:
 
     $ cd ~/dotfiles
+    $ mkdir ~/.config
     $ cp -a .config/termite ~/.config/
 
-### 4 - Use my colorscheme.
+## 4 - Colorscheme
 
 Copy my colors directory:
 
@@ -76,7 +80,13 @@ Add my colorscheme to .Xresources
 
 Refresh Xresources with `$ xrdb -merge .Xresources`
 
-### 5 - Finally use my i3 config.
+## 5 - Oh-my-zsh
+
+If you have `zsh` as shell, install oh-my-zsh.
+
+    $ git clone git://github.com/robbyrussell/oh-my-zsh.git ~/.oh-my-zsh
+
+## 6 - Finally use my i3 config.
 
 Backup your directory before.
 
@@ -90,7 +100,7 @@ Copy my i3 dir and make it executable.
 Add i3 to xinitrc.
 
     $ vim ~/.xinitrc
-    exec i3
+      exec i3
 
 ### 6 - Log out and enjoy.
 ---
