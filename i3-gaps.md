@@ -1,4 +1,4 @@
-### 1 - Install dependencies   
+## 1 - Install dependencies   
 ---
 
 So, first, if you are lucky enough to use gentoo, you will find all packages from my [ninjatools overlay](https://github.com/szorfein/ninjatools),  
