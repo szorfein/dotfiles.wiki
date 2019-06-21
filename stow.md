@@ -1,10 +1,11 @@
 `stow` is a software package installation manage, to make simple, it just create, for each files present in a directory, a symbolic link in another directory (like your homedir).  
 
 ## Table of content
-- [intro](#how-it-work)
-- [delete](#delete)
-- [install a new theme](#install-a-theme)
-- [change a theme](#changing-theme)
+- [Intro](#how-it-work)
+- [Delete](#delete)
+- [Install a new theme](#install-a-theme)
+- [When a files alrealy exist](#a-file-alrealy-exist)
+- [Change a theme](#change-a-theme)
 - [After an update](#after-an-update)
 - [Purge](#purge)
 
@@ -66,7 +67,7 @@ So, the next step is to install a theme in your homedir, e.g: with the `theme-ma
 
 On a fresh install, it should pass, but if you have alrealy some contents, the next come :)
 
-## A file alrealy exist !
+## A file alrealy exist
 If a file alrealy exist, `stow` will show a `WARNING!`, but no panic, this is easyly solvable:  
 
 ```
@@ -88,13 +89,13 @@ And relaunch `stow` to see if it's right.
 Next, after few days with the `theme-madness`, you want try the `theme-empire`.  
 
 ## To change the theme
-You have just to delete the older:
+You have just to remove the older theme:  
 
     $ cd dotfiles
-    $ stow -D theme-universe
-    $ stow theme-creation
+    $ stow -D theme-madness
+    $ stow theme-empire
 
-And restart X
+And restart X. It's all.  
 
 ## After an update
 When you update this repository with `git pull`, the symlink of the new files are not automatically create so it's nice to reinstall all directories than you use in order to have all the latest files in your home:
@@ -107,4 +108,4 @@ When you update this repository with `git pull`, the symlink of the new files ar
     $ stow theme-universe -t ~
 
 ## Purge
-To purge all symlink, just use `stow -D <directory>` massively :)
+To purge all the symlinks, just use `stow -D <directory>` massively :)
