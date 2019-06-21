@@ -5,7 +5,7 @@
 - [Delete](#delete)
 - [Install a new theme](#install-a-theme)
 - [When a files alrealy exist](#a-file-alrealy-exist)
-- [Change a theme](#change-a-theme)
+- [Change a theme](#to-change-a-theme)
 - [After an update](#after-an-update)
 - [Purge](#purge)
 
@@ -41,7 +41,7 @@ I just show a little part:
     $ cd ~/tmp
     $ tree -al | head -n 7
 
-`stow` have just recreate the same content the `tmp` dir.  
+`stow` have just recreate the same content in the `tmp` dir.  
 
 ```
 .
@@ -98,7 +98,7 @@ You have just to remove the older theme:
 And restart X. It's all.  
 
 ## After an update
-When you update this repository with `git pull`, the symlink of the new files are not automatically create so it's nice to reinstall all directories than you use in order to have all the latest files in your home:
+When you update this repository with `git pull`, the symlink of the new files are not automatically created so it's nice to reinstall all directories than you use in order to have all the latest files in your home:
 
     $ cd dotfiles
     $ git pull
