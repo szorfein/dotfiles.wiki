@@ -88,7 +88,7 @@ And relaunch `stow` to see if it's right.
 
 Next, after few days with the `theme-madness`, you want try the `theme-empire`.  
 
-## To change the theme
+## To change a theme
 You have just to remove the older theme:  
 
     $ cd dotfiles
