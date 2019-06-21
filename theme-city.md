@@ -80,3 +80,5 @@ And reboot. A reboot is necessary to fix group error.
 Finally, launch Xorg with:
 
     $ startx
+
+![](https://raw.githubusercontent.com/szorfein/dotfiles/master/screenshots/city.jpg)

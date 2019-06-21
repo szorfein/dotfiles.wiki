@@ -1,0 +1,87 @@
+## Install the theme-anonymous on a fresh install of archlinux
+You are in a black shell, first install zsh and create your first user:
+
+    # pacman -S zsh
+    # useradd -m -G users,wheel,audio,video -s /bin/zsh ninja
+    # chown -R ninja:ninja /home/ninja
+    # passwd ninja
+
+## Dependencies
+
+    # pacman -S git awesome stow termite compton xorg-xinit xorg-server rofi feh
+
+You have to install your graphic driver too.
+
+    # pacman -S xf86-video-intel
+
+On a virtualbox-guest:
+
+    # pacman -S virtualbox-guest-utils 
+      choose [2] virtualbox-guest-modules-arch
+
+    # systemctl enable vboxservice
+
+## AUR
+You have to install `polybar` from AUR, you need `base-devel` to be able to compile package:
+
+    # pacman -S --needed base-devel wget
+
+Authorize your user to run `sudo`:
+
+    # visudo
+    User_Alias ADMINS = ninja
+    ADMINS ALL=(ALL) ALL
+
+Save, quit and switch on your user ( `ninja` here). We switch because it's dangerous to build packages as root: 
+
+    # su ninja
+
+Create a build directory:
+
+    $ mkdir ~/build
+
+Get the last `xst`, `nerd-fonts-iosevka` snapshots and compile:
+
+    $ cd ~/build
+    $ wget https://aur.archlinux.org/cgit/aur.git/snapshot/xst-git.tar.gz
+    $ tar xvf xst-git.tar.gz
+    $ cd xst-git
+    $ makepkg -si
+    
+And `nerd-fonts-iosevka`:
+
+    $ cd ~/build
+    $ wget https://aur.archlinux.org/cgit/aur.git/snapshot/nerd-fonts-iosevka.tar.gz
+    $ tar xvf nerd-fonts-iosevka.tar.gz
+    $ cd nerd-fonts-iosevka
+    $ makepkg -si
+
+Next step with git.
+
+## Clone my repo
+
+    $ cd
+    $ git clone https://github.com/szorfein/dotfiles
+    $ cd dotfiles
+
+## Use stow
+We use `stow` to install the minimum config files to your homedir:
+
+    $ stow theme-anonymous
+    $ stow awesomewm
+    $ stow config
+    $ stow images
+
+## Correct files
+The `.zshrc` too to run `xst` rather than the default `xterm`:
+
+    $ echo "export TERMINAL=/usr/bin/xst" > .zshrc
+
+And reboot. A reboot is necessary to fix group, permission error.   
+
+## Xorg
+Finally, launch Xorg with:
+
+    $ startx
+
+![](https://raw.githubusercontent.com/szorfein/dotfiles/master/screenshots/anonymous.jpg)
