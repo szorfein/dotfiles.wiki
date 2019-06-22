@@ -22,7 +22,7 @@ On a virtualbox-guest:
     # systemctl enable vboxservice
 
 ## AUR
-You have to install `polybar` from AUR, you need `base-devel` to be able to compile package:
+You need few dependencies from AUR and the package `base-devel` to be able to compile package:
 
     # pacman -S --needed base-devel wget
 
@@ -32,7 +32,7 @@ Authorize your user to run `sudo`:
     User_Alias ADMINS = ninja
     ADMINS ALL=(ALL) ALL
 
-Save, quit and switch on your user ( `ninja` here). We switch because it's dangerous to build packages as root: 
+Save, quit and switch on your user (`ninja` here). We switch because it's dangerous to build packages as root: 
 
     # su ninja
 
@@ -73,7 +73,7 @@ We use `stow` to install the minimum config files to your homedir:
     $ stow images
 
 ## Correct files
-The `.zshrc` too to run `xst` rather than the default `xterm`:
+The `.zshrc` to run `xst` rather than the default `xterm`:
 
     $ echo "export TERMINAL=/usr/bin/xst" >> ~/.zshrc
 

@@ -69,10 +69,10 @@ The `.xinit` to start on i3.
     $ nano ~/.xinitrc
     session=${1:-i3}
 
-Save, quit.
+Save, quit.  
 The `.zshrc` too to run `kitty` rather than `xterm`:
 
-    $ echo "export TERMINAL=/usr/bin/kitty" > .zshrc
+    $ echo "export TERMINAL=/usr/bin/kitty" >> .zshrc
 
 And reboot. A reboot is necessary to fix group error.   
 
