@@ -75,7 +75,7 @@ We use `stow` to install the minimum config files to your homedir:
 ## Correct files
 The `.zshrc` too to run `xst` rather than the default `xterm`:
 
-    $ echo "export TERMINAL=/usr/bin/xst" > .zshrc
+    $ echo "export TERMINAL=/usr/bin/xst" >> ~/.zshrc
 
 And reboot. A reboot is necessary to fix group, permission error.   
 
