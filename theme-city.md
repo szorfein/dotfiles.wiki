@@ -8,7 +8,7 @@ You are in a black shell, first install zsh and create your first user:
 
 ## Dependencies
 
-    # pacman -S git i3-gaps stow kitty termite compton dina-font xorg-xinit xorg-server rofi feh
+    # pacman -S git i3-gaps stow kitty termite compton dina-font xorg-xinit xorg-server rofi feh mpd mpc
 
 You have to install your graphic driver too.
 
@@ -48,7 +48,23 @@ Get the last polybar snapshot and compile:
     $ cd polybar
     $ makepkg -si
 
-All dependencies should be installed at this point and please, i'm not responsible if polybar fail to compile, look at [github](https://github.com/polybar/polybar) or at [AUR](https://aur.archlinux.org/packages/polybar/) for help.
+Please, i'm not responsible if polybar fail to compile, look at [github](https://github.com/polybar/polybar) or at [AUR](https://aur.archlinux.org/packages/polybar/) for help.
+
+To have icons on polybar, you need `nerd-fonts-noto` and `material icons` too:
+
+    $ wget https://aur.archlinux.org/cgit/aur.git/snapshot/nerd-fonts-noto-sans-regular-complete.tar.gz
+    $ tar xvf nerd-fonts-noto-sans-regular-complete.tar.gz
+    $ cd nerd-fonts-noto-sans-regular-complete
+    $ makepkg -si
+
+And `material-icons`:
+
+    $ wget https://aur.archlinux.org/cgit/aur.git/snapshot/ttf-material-icons-git.tar.gz
+    $ tar xvf ttf-material-icons-git.tar.gz
+    $ cd ttf-material-icons-git
+    $ makepkg -si
+
+All dependencies should be installed at this point.
 
 ## Clone my repo
 
@@ -72,7 +88,7 @@ The `.xinit` to start on i3.
 Save, quit.  
 The `.zshrc` too to run `kitty` rather than `xterm`:
 
-    $ echo "export TERMINAL=/usr/bin/kitty" >> .zshrc
+    $ echo "export TERMINAL=/usr/bin/kitty" >> ~/.zshrc
 
 And reboot. A reboot is necessary to fix group error.   
 
@@ -81,4 +97,28 @@ Finally, launch Xorg with:
 
     $ startx
 
+add font: NotoSans Nerd Font:style=Regular
 ![](https://raw.githubusercontent.com/szorfein/dotfiles/master/screenshots/city.jpg)
+
+## Troubleshooting
+You probably have to configure polybar with your need.   
+
+### polybar - mpc
+If you show a message like:
+
+    vol: mpd error: Connection refused
+
+You have to start and enable mpd:
+
+    $ sudo systemctl start mpd
+    $ sudo systemctl enable mpd
+
+### polybar - net
+You have to change your card name too by editing the file `~/.config/polybar/config`:
+
+    141 interface = <your card name>
+
+### polybar - wlan
+If you don't use the wifi, remove the `wlan` module in `~/.config/polybar/i3-top`:
+
+    4 modules-right = mail memory battery date powermenu
