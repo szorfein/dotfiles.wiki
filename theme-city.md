@@ -97,7 +97,6 @@ Finally, launch Xorg with:
 
     $ startx
 
-add font: NotoSans Nerd Font:style=Regular
 ![](https://raw.githubusercontent.com/szorfein/dotfiles/master/screenshots/city.jpg)
 
 ## Troubleshooting
@@ -122,3 +121,10 @@ You have to change your card name too by editing the file `~/.config/polybar/con
 If you don't use the wifi, remove the `wlan` module in `~/.config/polybar/i3-top`:
 
     4 modules-right = mail memory battery date powermenu
+
+### polybar - tor
+If you don't use tor, disable the module `tor` and `rldTor` too, in `~/.config/polybar/i3-top`:
+
+    3 modules-center = ip
+
+Else you have to install and configure `tor`.
