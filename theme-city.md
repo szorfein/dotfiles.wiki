@@ -103,7 +103,7 @@ Finally, launch Xorg with:
 You probably have to configure polybar with your need.   
 
 ### polybar - mpc
-If you show a message like:
+If you see a message like:
 
     vol: mpd error: Connection refused
 

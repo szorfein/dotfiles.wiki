@@ -77,6 +77,10 @@ The `.zshrc` to run `xst` rather than the default `xterm`:
 
     $ echo "export TERMINAL=/usr/bin/xst" >> ~/.zshrc
 
+You have to add the `bin` directory to your `PATH` variable too:
+
+    $ echo "export PATH=$HOME/bin:$PATH" >> ~/.zshrc
+
 And reboot. A reboot is necessary to fix group, permission error.   
 
 ## Xorg
