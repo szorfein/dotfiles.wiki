@@ -64,13 +64,23 @@ Next step with git.
     $ git clone https://github.com/szorfein/dotfiles
     $ cd dotfiles
 
+## Wallpaper
+To install all the wallpapers, use the script `install.sh`:
+
+    $ install.sh --images
+
 ## Use stow
 We use `stow` to install the minimum config files to your homedir:
 
-    $ stow theme-anonymous
+    $ stow .x
+    $ stow picom
     $ stow awesomewm
-    $ stow config
-    $ stow images
+
+## Choose a theme
+Themes can be found in the `themes` folder, you can install any theme for awesome easily, for example the last `sci`:
+
+    $ cd themes
+    $ stow sci -t ~
 
 ## Correct files
 The `.zshrc` to run `xst` rather than the default `xterm`:
@@ -88,4 +98,4 @@ Finally, launch Xorg with:
 
     $ startx
 
-![](https://raw.githubusercontent.com/szorfein/dotfiles/master/screenshots/anonymous.jpg)
+![](https://raw.githubusercontent.com/szorfein/unix-portfolio/master/sci/float.png)
