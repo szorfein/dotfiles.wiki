@@ -1,4 +1,4 @@
-## Install the theme-anonymous on a fresh install of archlinux
+## Install the last awesome theme on Archlinux
 You are in a black shell, first install zsh and create your first user:
 
     # pacman -S zsh
@@ -8,7 +8,7 @@ You are in a black shell, first install zsh and create your first user:
 
 ## Dependencies
 
-    # pacman -S git awesome stow termite compton xorg-xinit xorg-server rofi feh
+    # pacman -S git awesome stow termite picom xorg-xinit xorg-server feh
 
 You have to install your graphic driver too.
 
@@ -77,10 +77,17 @@ We use `stow` to install the minimum config files to your homedir:
     $ stow awesomewm
 
 ## Choose a theme
-Themes can be found in the `themes` folder, you can install any theme for awesome easily, for example the last `sci`:
+Themes can be found in the `themes` folder, you can install any theme for awesome easily, for example the last `lines`:
 
     $ cd themes
-    $ stow sci -t ~
+    $ stow lines -t ~
+
+## Config for awesome
+Config for awesome is located in `dotfiles/awesomewm/.config/awesome/config/env.lua.sample`, you hava to copy this file in your home.
+
+    $ cp dotfiles/awesomewm/config/awesome/config/env.lua.sample ~/.config/awesome/config/env.lua
+
+And edit the file with your preferences.
 
 ## Correct files
 The `.zshrc` to run `xst` rather than the default `xterm`:
