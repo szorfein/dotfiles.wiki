@@ -17,18 +17,17 @@ You have to install your graphic driver too.
 On a virtualbox-guest:
 
     # pacman -S virtualbox-guest-utils 
-      choose [2] virtualbox-guest-modules-arch
-
     # systemctl enable vboxservice
+    # systemctl start vboxservice
 
 ## AUR
 You need few dependencies from AUR and the package `base-devel` to be able to compile package:
 
-    # pacman -S --needed base-devel wget
+    # pacman -S --needed base-devel wget vim
 
 Authorize your user to run `sudo`:
 
-    # visudo
+    # EDITOR="vim" visudo
     User_Alias ADMINS = ninja
     ADMINS ALL=(ALL) ALL
 
@@ -39,22 +38,20 @@ Save, quit and switch on your user (`ninja` here). We switch because it's danger
 Create a build directory:
 
     $ mkdir ~/build
-
-Get the last `xst`, `nerd-fonts-iosevka` snapshots and compile:
-
     $ cd ~/build
-    $ wget https://aur.archlinux.org/cgit/aur.git/snapshot/xst-git.tar.gz
-    $ tar xvf xst-git.tar.gz
-    $ cd xst-git
-    $ makepkg -si
-    
-And `nerd-fonts-iosevka`:
 
-    $ cd ~/build
-    $ wget https://aur.archlinux.org/cgit/aur.git/snapshot/nerd-fonts-iosevka.tar.gz
-    $ tar xvf nerd-fonts-iosevka.tar.gz
-    $ cd nerd-fonts-iosevka
+We going to install `yay`.
+
+    $ wget -cv https://aur.archlinux.org/cgit/aur.git/snapshot/yay.tar.gz
+    $ tar xvf yay.tar.gz
+    $ cd yay
     $ makepkg -si
+
+Now, we can install other dependencies easily.
+
+    $ yay -a xst-git
+    $ yay -a nerd-fonts-iosevka
+    $ yay -a ttf-material-design-icons-git
 
 Next step with git.
 
@@ -67,9 +64,13 @@ Next step with git.
 ## Wallpaper
 To install all the wallpapers, use the script `install.sh`:
 
-    $ install.sh --images
+    $ ./install --images
 
 ## Use stow
+First, create the awesome directory:
+
+    $ mkdir -p ~/.config/awesome/config
+    
 We use `stow` to install the minimum config files to your homedir:
 
     $ stow .x
@@ -92,17 +93,17 @@ And edit the file with your preferences.
 ## Correct files
 The `.zshrc` to run `xst` rather than the default `xterm`:
 
-    $ echo "export TERMINAL=/usr/bin/xst" >> ~/.zshrc
+    $ echo "export TERMINAL=xst" >> ~/.zshrc
 
 You have to add the `bin` directory to your `PATH` variable too:
 
     $ echo "export PATH=$HOME/bin:$PATH" >> ~/.zshrc
 
-And reboot. A reboot is necessary to fix group, permission error.   
+Now, just logout and back to fix group, permission error.
 
 ## Xorg
 Finally, launch Xorg with:
 
     $ startx
 
-![](https://raw.githubusercontent.com/szorfein/unix-portfolio/master/sci/float.png)
+![](https://raw.githubusercontent.com/szorfein/unix-portfolio/master/lines/monitor.png)
