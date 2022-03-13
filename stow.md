@@ -98,14 +98,12 @@ You have just to remove the older theme:
 And restart X. It's all.  
 
 ## After an update
-When you update this repository with `git pull`, the symlink of the new files are not automatically created so it's nice to reinstall all directories than you use in order to have all the latest files in your home:
+When you update this repository with `git pull`, the symlink of the new files are not automatically created so, you have to use `stow -R` for this:
 
     $ cd dotfiles
     $ git pull
-    $ stow -D image -t ~
-    $ stow images -t ~
-    $ stow -D theme-universe -t ~
-    $ stow theme-universe -t ~
+    $ stow -R image -t ~
+    $ stow -R theme-universe -t ~
 
 ## Purge
 To purge all the symlinks, just use `stow -D <directory>` massively :)
