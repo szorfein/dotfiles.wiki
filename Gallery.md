@@ -1,9 +1,9 @@
 
 ## Lost
-![theme Lost]('./assets/lost.jpg')
+![theme Lost](./assets/lost.jpg)
 
 ## Sombra
-![theme Lost]('./assets/sombra.jpg')
+![theme Lost](./assets/sombra.jpg)
 
 ## City
-![theme City]('./assets/city.jpg')
+![theme City](./assets/city.jpg)
