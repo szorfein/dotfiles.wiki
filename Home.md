@@ -1,7 +1,8 @@
 Welcome to the dotfiles wiki!
 
 <p align="center">
-[![Visits Badge](https://badges.pufler.dev/visits/szorfein/dotfiles)](https://badges.pufler.dev)
+![Visits Badge](https://badges.pufler.dev/visits/szorfein/dotfiles)
+
 <img alt="" src="https://img.shields.io/github/repo-size/szorfein/dotfiles?style=flat-square&label=repo" />
 </p>
 
