@@ -1,5 +1,5 @@
 ## Install the last awesome theme on Archlinux
-You are in a black shell, first install zsh and create your first user:
+You are in a black shell, first, install zsh and create your first user:
 
     # pacman -S zsh
     # useradd -m -G users,wheel,audio,video -s /bin/zsh ninja
@@ -62,9 +62,13 @@ Next step with git.
     $ cd dotfiles
 
 ## Wallpaper
-To install all the wallpapers, use the script `install.sh`:
+To install all the wallpapers, use the shell script `install`:
 
     $ ./install --images
+
+## Fonts
+
+    $ ./install --fonts
 
 ## Use stow
 First, create the awesome directory:
@@ -74,7 +78,6 @@ First, create the awesome directory:
 We use `stow` to install the minimum config files to your homedir:
 
     $ stow .x
-    $ stow picom
     $ stow awesomewm
 
 ## Choose a theme
@@ -84,9 +87,10 @@ Themes can be found in the `themes` folder, you can install any theme for awesom
     $ stow lines -t ~
 
 ## Config for awesome
-Config for awesome is located in `dotfiles/awesomewm/.config/awesome/config/env.lua.sample`, you hava to copy this file in your home.
+Config for awesome is located in `dotfiles/awesomewm/.config/awesome/config/env.lua.sample`, you have to copy this file in your home.
 
-    $ cp dotfiles/awesomewm/config/awesome/config/env.lua.sample ~/.config/awesome/config/env.lua
+    $ cd dotfiles
+    $ cp awesomewm/.config/awesome/config/env.lua.sample ~/.config/awesome/config/env.lua
 
 And edit the file with your preferences.
 

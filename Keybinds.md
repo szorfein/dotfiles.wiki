@@ -1,6 +1,3 @@
-
-## Keybinds
-
 ### Generals
 
 | Key | Action |
