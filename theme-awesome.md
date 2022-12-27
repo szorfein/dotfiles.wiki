@@ -8,23 +8,23 @@ You are in a black shell, first, install zsh and create your first user:
 
 ## Dependencies
 
-Xorg dependencies
-
-    # pacman -S xorg-server xorg-xinit xclip xf86-input-libinput
-
-For Awesome
-
-    # pacman -S awesome picom feh light papirus-icon-theme xss-lock inotify-tools scrot git stow
-
-You have to install your graphic driver too (for Intel gen7).
+Install your graphic driver first (for Intel Gen7):
 
     # pacman -S mesa libva-intel-driver
 
-On a virtualbox-guest:
+For a Virtualbox-guest:
 
     # pacman -S virtualbox-guest-utils
     # systemctl enable vboxservice
     # systemctl start vboxservice
+
+Add Xorg dependencies:
+
+    # pacman -S xorg-server xorg-xinit xclip xf86-input-libinput
+
+And For Awesome:
+
+    # pacman -S awesome picom feh light papirus-icon-theme xss-lock inotify-tools scrot git stow
 
 ## AUR
 You need few dependencies from AUR and the package `base-devel` to be able to compile package:
