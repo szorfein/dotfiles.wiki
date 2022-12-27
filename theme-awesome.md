@@ -8,22 +8,28 @@ You are in a black shell, first, install zsh and create your first user:
 
 ## Dependencies
 
-    # pacman -S git awesome stow termite picom xorg-xinit xorg-server feh
+Xorg dependencies
 
-You have to install your graphic driver too.
+    # pacman -S xorg-server xorg-xinit xclip xf86-input-libinput
 
-    # pacman -S xf86-video-intel
+For Awesome
+
+    # pacman -S awesome picom feh light papirus-icon-theme xss-lock inotify-tools scrot git stow
+
+You have to install your graphic driver too (for Intel gen7).
+
+    # pacman -S mesa libva-intel-driver
 
 On a virtualbox-guest:
 
-    # pacman -S virtualbox-guest-utils 
+    # pacman -S virtualbox-guest-utils
     # systemctl enable vboxservice
     # systemctl start vboxservice
 
 ## AUR
 You need few dependencies from AUR and the package `base-devel` to be able to compile package:
 
-    # pacman -S --needed base-devel wget vim
+    # pacman -S --needed base-devel wget gvim
 
 Authorize your user to run `sudo`:
 
@@ -47,11 +53,13 @@ We going to install `yay`.
     $ cd yay
     $ makepkg -si
 
-Now, we can install other dependencies easily.
+Now, we can install dependencies from AUR easily.
 
     $ yay -a xst-git
     $ yay -a nerd-fonts-iosevka
     $ yay -a ttf-material-design-icons-git
+    $ yay -a cava
+    $ yay -a betterlockscreen
 
 Next step with git.
 
@@ -74,7 +82,7 @@ To install all the wallpapers, use the shell script `install`:
 First, create the awesome directory:
 
     $ mkdir -p ~/.config/awesome/config
-    
+
 We use `stow` to install the minimum config files to your homedir:
 
     $ stow .x
